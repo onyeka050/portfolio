@@ -1,0 +1,160 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+
+  /* ── Custom portfolio palette: warm dark + acid lime ───────────── */
+  --paper:      #0b0c0a;   /* base canvas, warm near-black            */
+  --paper-2:    #121310;   /* raised surfaces / cards                 */
+  --paper-3:    #1a1b16;   /* hover surfaces                          */
+  --line:       rgba(236, 236, 228, 0.10);
+  --line-2:     rgba(236, 236, 228, 0.18);
+  --ink:        #ecece4;   /* primary text                            */
+  --ink-dim:    #9b9c91;   /* secondary text                          */
+  --ink-faint:  #6a6b61;   /* tertiary / labels                       */
+  --acid:       #caf83b;   /* accent                                  */
+  --acid-deep:  #aee01f;
+  --acid-soft:  rgba(202, 248, 59, 0.12);
+
+  /* shadcn tokens (kept so /ui components still resolve) */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-2);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-2);
+  --popover-foreground: var(--ink);
+  --primary: var(--acid);
+  --primary-foreground: #10130a;
+  --secondary: var(--paper-3);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-3);
+  --muted-foreground: var(--ink-dim);
+  --accent: var(--paper-3);
+  --accent-foreground: var(--ink);
+  --destructive: #ff5a5a;
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: transparent;
+  --input-background: var(--paper-2);
+  --switch-background: #2a2c24;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--acid);
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  /* custom palette → utility classes (bg-paper, text-ink, text-acid …) */
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-acid: var(--acid);
+  --color-acid-deep: var(--acid-deep);
+
+  /* fonts → font-display / font-sans / font-mono */
+  --font-display: 'Bricolage Grotesque', ui-serif, Georgia, serif;
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* shadcn passthrough */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    font-size: var(--font-size);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--acid);
+    color: #10130a;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { background: #2a2c24; border-radius: 99px; border: 2px solid var(--paper); }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3d31; }
+}
+
+@layer utilities {
+  /* film grain overlay */
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* faint dotted grid */
+  .grid-dots {
+    background-image: radial-gradient(rgba(236,236,228,0.05) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  .text-balance { text-wrap: balance; }
+
+  @keyframes glow-drift {
+    0%, 100% { transform: translate(0,0) scale(1); opacity: 0.5; }
+    50% { transform: translate(4%, -6%) scale(1.12); opacity: 0.75; }
+  }
+  .animate-glow { animation: glow-drift 14s ease-in-out infinite; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee { animation: marquee 32s linear infinite; }
+}
